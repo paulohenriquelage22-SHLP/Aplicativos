@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galinhas — conta da criação</title>
+<meta name="description" content="Conta da criação de galinhas caipiras para venda de ovos, by softfrog.">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Galinhas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/*
+Galinhas — by softfrog
+VOICE: conversa de vizinho que entende de galinha: frases curtas, letras grandes, nada de sigla sem explicar.
+IDEA: aplicativo de celular com 4 abas fixas embaixo; cada tela cabe quase inteira na tela do telefone.
+PICTURE: o quadro amarelo-gema com "quanto sobra no fim" na tela inicial.
+COLOUR and TYPE: branco, tinta marrom-escura, gema #e9a800, casca marrom; Archivo para números, Source Sans 3 a 18px.
+LAYOUT: coluna de celular (até 520px), barra de topo fixa, abas embaixo, barra de resultado ao vivo na tela de números.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14110c);--ink:light-dark(#1f1a12,#f3ede2);--mut:light-dark(#5c5244,#c2b7a2);
+--yolk:light-dark(#e9a800,#f0b51c);--yolkbg:light-dark(#fff3cc,#2e2410);--shell:light-dark(#8a4f25,#d99a65);
+--feed:light-dark(#3f5d6a,#9cc0cf);--rev:light-dark(#4b6b12,#b2d466);
+--line:light-dark(#e2dacb,#3a3125);--panel:light-dark(#faf7f1,#1c1811);--ph1:light-dark(#f4efe5,#211c14);--out:light-dark(#efe9de,#0c0a07);--nav:74px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--out);color:var(--ink);font:18px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.app{max-width:520px;margin:0 auto;min-height:100dvh;background:var(--bg)}
+button{font-family:inherit;color:inherit}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid var(--yolk);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:44px;height:44px;border-radius:14px;background:var(--yolk);display:grid;place-items:center;color:#1f1a12}
+.logo svg{width:26px;height:26px}
+.top h1{font:800 21px/1.1 Archivo,sans-serif;margin:0}
+.top p{margin:2px 0 0;font-size:15px;color:var(--mut);line-height:1.2}
+
+.scr{padding:16px 16px calc(var(--nav) + 28px + env(safe-area-inset-bottom))}
+#t-num{padding-bottom:calc(var(--nav) + 104px + env(safe-area-inset-bottom))}
+.ctx{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 14px;font-size:16px;color:var(--mut)}
+.ctx span{flex:1;line-height:1.3}
+.ctx button{flex:none;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--shell);background:var(--bg);color:var(--shell);font-weight:700;font-size:16px;cursor:pointer}
+.hero{background:var(--yolk);color:#1f1a12;border-radius:22px;padding:20px;margin:14px 0}
+.hero .t{font-weight:700;font-size:18px}
+.hero .v{font:800 clamp(42px,13vw,64px)/1.05 Archivo,sans-serif;margin:4px 0 6px;white-space:nowrap}
+.hero p{margin:0;font-size:17px}
+.sum{width:100%;border-collapse:collapse;font-size:18px;background:var(--panel);border-radius:16px;overflow:hidden}
+.sum td{padding:12px 14px;border-bottom:1px solid var(--line)}
+.sum td.n{text-align:right;font:800 20px Archivo,sans-serif;white-space:nowrap}
+.sum tr:last-child td{border-bottom:0;background:var(--yolkbg)}
+.tile{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:var(--bg)}
+.tile .i{flex:none;width:48px;height:48px;border-radius:14px;background:var(--yolkbg);color:var(--shell);display:grid;place-items:center}
+.tile .i svg{width:28px;height:28px}
+.tile .t{font-weight:700;font-size:16px;color:var(--mut);line-height:1.2}
+.tile .v{font:800 clamp(26px,8vw,34px)/1.15 Archivo,sans-serif;white-space:nowrap}
+.tile p{margin:4px 0 0;font-size:16px;line-height:1.4}
+.small{font-size:15px;color:var(--mut);margin:8px 2px}
+.big{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:16px;border:0;background:var(--shell);color:#fff;font-weight:700;font-size:19px;cursor:pointer;margin-top:14px}
+
+.q{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
+.q label,.q .lb{display:block;font-weight:700;font-size:19px;line-height:1.3;margin-bottom:10px}
+.step{display:flex;gap:10px;align-items:stretch}
+.step button{flex:none;width:64px;min-height:64px;border-radius:16px;border:0;background:var(--yolk);color:#1f1a12;font:800 32px/1 Archivo,sans-serif;cursor:pointer;touch-action:manipulation}
+.step button:active{transform:scale(.95)}
+.step input{flex:1;width:100%;text-align:center;font:800 28px Archivo,sans-serif;min-height:64px;border:2px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:6px}
+.unit{color:var(--mut);font-size:16px;margin-top:8px;line-height:1.4}
+input[type=range]{width:100%;accent-color:var(--shell);height:48px}
+.rv{font:800 24px Archivo,sans-serif;text-align:center}
+.choice{display:grid;gap:10px}
+.choice button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:17px;cursor:pointer;padding:8px 12px;text-align:left}
+.choice button[aria-pressed=true]{border-color:var(--shell);background:var(--yolkbg);font-weight:700}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:17px;font-weight:600}
+.chk input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--shell)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:0 0 12px;padding:0 16px}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:64px;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";margin-left:auto;font-size:30px;line-height:1;color:var(--shell);transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+details[open]{padding-bottom:16px}
+details .q{background:var(--bg)}
+.btn{min-height:52px;padding:8px 16px;border-radius:14px;border:2px solid var(--shell);background:var(--bg);font-weight:700;font-size:17px;cursor:pointer}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + env(safe-area-inset-bottom));width:100%;max-width:520px;z-index:9;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px}
+.bar div{flex:1;line-height:1.15}
+.bar small{display:block;font-size:14px;opacity:.8}
+.bar b{font:800 24px Archivo,sans-serif;white-space:nowrap}
+.bar button{flex:none;min-height:48px;padding:6px 16px;border-radius:12px;border:0;background:var(--yolk);color:#1f1a12;font-weight:700;font-size:17px;cursor:pointer}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:12px}
+.seg button{min-height:50px;border:0;border-radius:12px;background:none;font-weight:600;font-size:17px;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 4px #0002}
+.gcard{border:1px solid var(--line);border-radius:18px;padding:14px}
+.gcard h2{font:800 20px/1.2 Archivo,sans-serif;margin:0 0 4px}
+.fig{position:relative;height:300px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.35;white-space:nowrap;display:none;z-index:2}
+.leg{display:grid;gap:4px;font-size:16px;margin:10px 0 0}
+.leg i{display:inline-block;width:26px;height:0;border-top:4px solid;vertical-align:middle;margin-right:8px}
+.be{font-weight:700;background:var(--yolkbg);border-radius:14px;padding:12px 14px;margin:12px 0 0}
+
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;max-height:60vh;border:1px solid var(--line);border-radius:12px;margin-top:10px}.scroll table{font-size:14px}
+.scroll thead th{position:sticky;top:0;background:var(--bg)}
+.note{border-left:5px solid var(--shell);background:var(--bg);padding:10px 12px;border-radius:0 10px 10px 0;font-size:16px;margin:12px 0 0}
+.src{font-size:15px}.src a{color:var(--shell)}.src li{margin-bottom:8px}.src ul{padding-left:20px}
+.brand{text-align:center;font-size:14px;color:var(--mut);margin:20px 0 0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{min-height:var(--nav);border:0;background:none;color:var(--mut);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:4px 0;touch-action:manipulation}
+.tabs .ic{display:flex;padding:4px 18px;border-radius:16px}
+.tabs svg{width:26px;height:26px}
+.tabs button[aria-current=page]{color:var(--shell);font-weight:700}
+.tabs button[aria-current=page] .ic{background:var(--yolkbg)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+
+<header class="top">
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c-4.2 0-7.5 6.3-7.5 10.8a7.5 7.5 0 0 0 15 0C19.5 8.8 16.2 2.5 12 2.5z"/></svg></div>
+<div><h1 id="ttl">Resultado</h1><p>Conta das galinhas caipiras</p></div>
+</header>
+
+<main>
+<section class="scr" id="t-res">
+<div class="ctx"><span id="ctx"></span><button type="button" data-go="num">Mudar</button></div>
+<div aria-live="polite">
+<div class="hero"><div class="t">Quanto sobra no fim da criação</div><div class="v" id="hv">R$ 0</div><p id="hp"></p></div>
+<table class="sum"><tbody id="sum"></tbody></table>
+<p class="small">“Sobra” é a venda dos ovos menos o imposto e a ração. Não entram: pintinhas, vacinas, energia, água, mão de obra e construção do galinheiro.</p>
+<div class="tile"><div class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></div><div><div class="t">Galinheiro (parte coberta)</div><div class="v" id="ga">20 m²</div><p id="gp"></p></div></div>
+<div class="tile"><div class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-4 0-7 6-7 10.5a7 7 0 0 0 14 0C19 9 16 3 12 3z"/></svg></div><div><div class="t">Ovos na criação toda</div><div class="v" id="ov">0 ovos</div><p id="op"></p></div></div>
+<div class="tile"><div class="i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h8l-1.5 3.5C17.5 8.5 19 12 19 15a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6c0-3 1.5-6.5 4.5-8.5z"/><path d="M9.5 6.5h5"/></svg></div><div><div class="t">Ração na criação toda</div><div class="v" id="rv">0 sacos</div><p id="rp"></p></div></div>
+</div>
+<button type="button" class="big" data-go="gra">Ver nos gráficos</button>
+</section>
+
+<section class="scr" id="t-num" hidden>
+<p class="small" style="margin-top:0">Toque em <b>−</b> e <b>+</b> ou digite. As contas mudam na hora. Os números de exemplo são de dezembro de 2026.</p>
+<form id="f" onsubmit="return false">
+<div class="q"><label for="n">Quantas galinhas?</label>
+<div class="step"><button type="button" data-s="n" data-d="-10" aria-label="Diminuir 10 galinhas">−</button><input id="n" inputmode="numeric" value="100" autocomplete="off"><button type="button" data-s="n" data-d="10" aria-label="Aumentar 10 galinhas">+</button></div>
+<div class="unit">Contando desde pintinhas de 1 dia. Os botões mudam de 10 em 10.</div></div>
+
+<div class="q"><label for="po">Preço da dúzia de ovos</label>
+<div class="step"><button type="button" data-s="po" data-d="-0.5" aria-label="Diminuir 50 centavos">−</button><input id="po" inputmode="decimal" value="12,00" autocomplete="off"><button type="button" data-s="po" data-d="0.5" aria-label="Aumentar 50 centavos">+</button></div>
+<div class="unit">Em reais. Venda direta em Minas: cerca de R$ 12. Atacado da Ceasa BH: cerca de R$ 5,33.</div></div>
+
+<div class="q"><label for="ps">Preço do saco de ração</label>
+<div class="step"><button type="button" data-s="ps" data-d="-5" aria-label="Diminuir 5 reais">−</button><input id="ps" inputmode="decimal" value="95,00" autocomplete="off"><button type="button" data-s="ps" data-d="5" aria-label="Aumentar 5 reais">+</button></div>
+<div class="unit">Saco de <span id="pkt">40</span> kg, que dá <b id="pkg">R$ 2,38</b> o quilo.</div></div>
+
+<div class="q"><label for="e">Até quantas semanas fica com as galinhas?</label>
+<div class="rv" id="ev">80 semanas</div>
+<input id="e" type="range" min="70" max="90" step="1" value="80" aria-describedby="ev">
+<div class="unit">Depois disso elas botam pouco e costumam ser vendidas. O comum é entre 70 e 90 semanas.</div></div>
+
+<details id="adv"><summary>Mais ajustes</summary>
+<div class="q"><label for="pk">Peso do saco de ração (kg)</label>
+<div class="step"><button type="button" data-s="pk" data-d="-5" aria-label="Diminuir 5 quilos">−</button><input id="pk" inputmode="decimal" value="40" autocomplete="off"><button type="button" data-s="pk" data-d="5" aria-label="Aumentar 5 quilos">+</button></div></div>
+<div class="q"><label for="ca">Quanto cada galinha adulta come (g por dia)</label>
+<div class="step"><button type="button" data-s="ca" data-d="-5" aria-label="Diminuir 5 gramas">−</button><input id="ca" inputmode="numeric" value="115" autocomplete="off"><button type="button" data-s="ca" data-d="5" aria-label="Aumentar 5 gramas">+</button></div>
+<div class="unit">Galinha leve: 95 a 100 g. Média: 120 g. Pesada: 150 g.</div></div>
+<div class="q"><label for="tf">Imposto Funrural (%)</label>
+<div class="step"><button type="button" data-s="tf" data-d="-0.1" aria-label="Diminuir 0,1 ponto">−</button><input id="tf" inputmode="decimal" value="1,63" autocomplete="off"><button type="button" data-s="tf" data-d="0.1" aria-label="Aumentar 0,1 ponto">+</button></div>
+<div class="unit">Imposto do produtor rural pessoa física. Confirme com um contador.</div></div>
+<div class="q"><label for="ti">Imposto ICMS (%)</label>
+<div class="step"><button type="button" data-s="ti" data-d="-1" aria-label="Diminuir 1 ponto">−</button><input id="ti" inputmode="decimal" value="0" autocomplete="off"><button type="button" data-s="ti" data-d="1" aria-label="Aumentar 1 ponto">+</button></div>
+<div class="unit">Em Minas, ovo não paga ICMS, por isso vem 0.</div></div>
+<div class="q"><span class="lb" id="cl">Tabela de produção de ovos</span>
+<div class="choice" role="group" aria-labelledby="cl"><button type="button" data-c="emb" aria-pressed="true">Embrapa (tabela oficial da raça Embrapa 051)</button><button type="button" data-c="pes" aria-pressed="false">Pesagro-Rio (estimativa a partir do manual)</button></div></div>
+<div class="q"><label class="chk"><input type="checkbox" id="m" checked>Contar que algumas galinhas morrem (cerca de 7% até a 80ª semana, pela Embrapa)</label></div>
+<button type="button" class="btn" id="rst" style="width:100%">Voltar aos números de exemplo</button>
+</details>
+</form>
+<div class="bar" id="bar" hidden aria-live="polite"><div><small>Sobra no fim</small><b id="mv">R$ 0</b></div><button type="button" data-go="res">Ver resultado</button></div>
+</section>
+
+<section class="scr" id="t-gra" hidden>
+<div class="seg" role="group" aria-label="Escolher gráfico"><button type="button" data-g="1" aria-pressed="true">Ovos por dia</button><button type="button" data-g="2" aria-pressed="false">Dinheiro</button></div>
+<div class="gcard" id="g1">
+<h2 id="c1t">Ovos por dia, semana a semana</h2>
+<p class="small">Toque ou arraste o dedo no gráfico para ver cada semana.</p>
+<div class="fig"><svg id="s1" role="img" aria-labelledby="c1t"></svg><div class="tip"></div></div>
+<div class="leg"><span><i style="border-color:var(--shell)"></i>Ovos por dia</span><span><i style="border-color:var(--feed);border-top-style:dotted"></i>Ração por dia, em kg (à direita)</span></div>
+<p class="small">A faixa clara à esquerda são as primeiras 16 semanas, quando as frangas ainda crescem e não botam.</p>
+</div>
+<div class="gcard" id="g2" hidden>
+<h2 id="c2t">Dinheiro que entra × gasto com ração</h2>
+<p class="small">Soma desde o primeiro dia. Toque no gráfico para ver cada semana.</p>
+<div class="fig"><svg id="s2" role="img" aria-labelledby="c2t"></svg><div class="tip"></div></div>
+<div class="leg"><span><i style="border-color:var(--rev)"></i>Venda de ovos (já sem imposto)</span><span><i style="border-color:var(--feed)"></i>Gasto com ração</span></div>
+<p class="be" id="be"></p>
+</div>
+</section>
+
+<section class="scr" id="t-mais" hidden>
+<p class="small" style="margin-top:0">Detalhes para quem quiser conferir as contas.</p>
+<details><summary>Espaço e equipamentos</summary>
+<table class="stack"><thead><tr><th>Item</th><th>Regra usada</th><th class="n">Quantidade</th></tr></thead><tbody id="eq"></tbody></table>
+<p class="note">O manual da Pesagro-Rio fala em 1 m² de pasto por galinha, mas o exemplo do mesmo manual (20 m × 25 m para 100 galinhas) dá 5 m² por galinha. Por isso aparecem os dois.</p></details>
+
+<details><summary>Comparar as duas tabelas de produção</summary>
+<table class="stack"><thead><tr><th>Item</th><th class="n">Embrapa</th><th class="n">Pesagro-Rio</th></tr></thead><tbody id="rs"></tbody></table>
+<p class="note">A tabela da Embrapa é a oficial da raça Embrapa 051, semana por semana. O manual da Pesagro-Rio só diz que a postura começa perto da 22ª semana, chega a até 95% perto da 34ª, fica em torno de 85% e termina com 25 a 30%; a linha entre esses pontos foi estimada.</p></details>
+
+<details><summary>Tabela semana a semana</summary>
+<p style="margin:0"><button type="button" class="btn" id="cp">Copiar a tabela</button> <span id="cpm" class="small"></span></p>
+<div class="scroll"><table><thead><tr><th class="n">Semana</th><th>Fase</th><th class="n">Galinhas vivas</th><th class="n">Postura (%)</th><th class="n">Ovos/dia</th><th class="n">Ovos na semana</th><th class="n">Ração g/galinha/dia</th><th class="n">Ração kg na semana</th><th class="n">Gasto com ração (R$)</th><th class="n">Venda sem imposto (R$)</th></tr></thead><tbody id="wk"></tbody></table></div>
+</details>
+
+<details><summary>Como as contas são feitas e fontes</summary>
+<div class="src">
+<p id="fx"></p>
+<ul>
+<li>Ovos por dia = galinhas vivas na semana × taxa de postura da semana. Venda = ovos ÷ 12 × preço da dúzia. Imposto = venda × (Funrural + ICMS). Sobra = venda − imposto − ração.</li>
+<li>Pesagro-Rio, <a href="https://www.rj.gov.br/pesagro/sites/default/files/arquivos_paginas/18.%20Cria%C3%A7%C3%A3o%20de%20galinha%20caipira%20para%20produ%C3%A7%C3%A3o%20de%20ovos%20em%20regime%20semi%20intensivo.pdf">Criação de galinha caipira para produção de ovos em regime semi intensivo</a>: 10 galinhas por m² até a 16ª semana e 5 por m² depois; 1 ninho para cada 5 galinhas; 1 comedouro tubular para 25 aves; postura e consumo adulto (95 a 150 g/dia). O total de ração desse manual (1.078 kg para 100 aves em 70 semanas, cerca de 22 g por ave por dia) não bate com o consumo diário do próprio manual e não foi usado.</li>
+<li>Embrapa, <a href="https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1076928/1/Manual051web.pdf">Manual de produção da poedeira colonial Embrapa 051</a>: postura, mortalidade e consumo de ração semana por semana (14 g na 1ª semana até 115 g a partir da 26ª); 7 aves por m² no galinheiro; pasto mínimo de 0,5 m² por ave. O campo “quanto cada galinha adulta come” troca os 115 g e ajusta na mesma proporção as semanas 20 a 25. Premissas adotadas: mortalidade de 1% distribuída igualmente nas primeiras 19 semanas; 97,08% de sobrevivência na 43ª semana (o texto lido traz 96,08%, fora da sequência).</li>
+<li>Embrapa, <a href="https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1122469/1/SPOCriacaoGalinhasCaipiras2018.pdf">Sistema de produção de galinhas caipiras (2018)</a>: postura começa entre 18 e 22 semanas.</li>
+<li>Preços de exemplo: ração R$ 95 o saco de 40 kg na <a href="https://www.agipec.com.br">Agipec</a> (10/12/2026, sem estoque no dia); ovo R$ 12 a dúzia em anúncios de venda direta em MG no MF Rural (de R$ 9,49 a R$ 20); Ceasa BH em 09/12/2026, R$ 160 a caixa de 30 dúzias de ovo vermelho extra, segundo o Notícias Agrícolas. A conta trata todos os ovos como vendidos.</li>
+<li>ICMS: ovo (exceto o fértil) é isento em MG, pelo <a href="https://www.fazenda.mg.gov.br/export/sites/fazenda/empresas/legislacao_tributaria/ricms_2023_seco/anexox2023seco.pdf">RICMS/MG 2023, Anexo X, Parte 1, item 12, alínea h</a>.</li>
+<li>Funrural do produtor rural pessoa física: 1,43% desde 1º/04/2026 pela Lei Complementar 224/2025 (<a href="https://www.contabeis.com.br/noticias/75821/funrural-tera-novas-aliquotas-em-abril/">Contábeis</a>, <a href="https://guiatributario.net/tag/funrural/">Guia Tributário</a>), mais 0,2% de SENAR; a soma de 1,63% é uma composição feita aqui. O Guia Tributário cita 1,76% a partir de 01/03/2027. As fontes divergem; confirme com um contador. Na venda para empresa, quem compra costuma descontar o Funrural; na venda direta ao consumidor, o produtor recolhe. Imposto de Renda e os novos impostos da reforma tributária não estão na conta.</li>
+</ul></div></details>
+<p class="brand">Galinhas · by softfrog · funciona sem internet. Os números ficam salvos só neste aparelho.</p>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Telas">
+<button type="button" data-go="res" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></span>Resultado</button>
+<button type="button" data-go="num"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M20 18h0"/><circle cx="16" cy="6" r="2.5"/><circle cx="10" cy="12" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></span>Números</button>
+<button type="button" data-go="gra"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-8"/></svg></span>Gráficos</button>
+<button type="button" data-go="mais"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>Saiba mais</button>
+</nav>
+</div>
+
+<script>
+{
+const P=[0.52,8.81,30.62,55.35,74.56,84.8,88.85,90.45,90.71,90.35,89.73,89.1,88.48,87.85,87.23,86.61,85.98,85.36,84.74,84.11,83.49,82.87,82.24,81.62,81.0,80.37,79.75,79.12,78.5,77.88,77.25,76.63,76.01,75.38,74.76,74.14,73.51,72.89,72.27,71.64,71.02,70.39,69.77,69.15,68.52,67.9,67.28,66.65,66.03,65.41,64.78,64.16,63.54,62.91,62.29,61.66,61.04,60.42,59.79,59.17,58.55,57.92,57.3,56.68,56.05,55.43,54.81,54.18,53.56,52.93,52.31],V=[99.0,98.97,98.94,98.92,98.83,98.73,98.64,98.55,98.46,98.37,98.27,98.18,98.09,98.0,97.91,97.81,97.72,97.63,97.54,97.45,97.35,97.26,97.17,97.08,96.99,96.89,96.8,96.71,96.62,96.53,96.44,96.34,96.25,96.16,96.07,95.98,95.88,95.79,95.7,95.61,95.52,95.42,95.33,95.24,95.15,95.06,94.96,94.87,94.78,94.69,94.6,94.5,94.41,94.32,94.23,94.14,94.04,93.95,93.86,93.77,93.68,93.58,93.49,93.4,93.31,93.22,93.12,93.03,92.94,92.85,92.76];
+const C1=[14,19,23,28,32,37,41,46,51,56,61,65,70,74,79,83,87,92,96],C2=[100,104,108,111,113,114];
+const EP={},EV={};P.forEach((x,i)=>{EP[i+20]=x;EV[i+20]=V[i]});
+const viab=w=>w<20?100-(w/19):EV[w];
+const feed=(w,ad)=>w<20?C1[w-1]:w<26?C2[w-20]*ad/115:ad;
+const mono=(xs,ys)=>{const n=xs.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/(xs[i+1]-xs[i]));
+m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue}const a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;if(h>9){const t=3/Math.sqrt(h);m[i]=t*a*d[i];m[i+1]=t*b*d[i]}}
+return x=>{if(x<=xs[0])return ys[0];if(x>=xs[n-1])return ys[n-1];let i=0;while(x>xs[i+1])i++;const h=xs[i+1]-xs[i],t=(x-xs[i])/h,t2=t*t,t3=t2*t;
+return(2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h*m[i+1]}};
+const $=id=>document.getElementById(id);
+const nf=(v,d=0)=>(+v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=(v,d=0)=>(v<0?'− ':'')+'R$ '+nf(Math.abs(v),d);
+const parse=s=>{s=String(s).trim().replace(/\s|R\$/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)};
+const num=(id,def)=>{const v=parse($(id).value);return isFinite(v)&&v>=0?v:def};
+const DEC={n:0,po:2,ps:2,pk:0,ca:0,tf:2,ti:2};
+const DEF={n:100,e:80,c:'emb',m:true,ps:95,pk:40,ca:115,po:12,tf:1.63,ti:0};
+const meses=w=>{const m=Math.round(w*7/30.44),a=Math.floor(m/12),r=m%12;return(a?a+(a>1?' anos':' ano'):'')+(a&&r?' e ':'')+(r?r+(r>1?' meses':' mês'):'')};
+let cur='emb',st;
+const fase=w=>w<=16?'Cria e recria':w<(cur==='emb'?20:22)?'Antes de botar':'Botando';
+const calc=()=>{
+  const N=Math.max(1,Math.round(num('n',100))),E=+$('e').value,mort=$('m').checked;
+  const pk=Math.max(1,num('pk',40)),kg=num('ps',95)/pk,ad=num('ca',115)||115,po=num('po',12),tx=(num('tf',0)+num('ti',0))/100;
+  const pes=mono([21,34,42,E],[0,95,85,27.5]);let ce=0,cc=0,cp=0;const rows=[];
+  for(let w=1;w<=E;w++){const v=mort?viab(w)/100:1,alive=N*v,pe=w>=20?EP[w]:0,pp=w>=22?Math.max(0,pes(w)):0,g=feed(w,ad),fkg=alive*g/1000;
+    const r={w,alive,pe,pp,de:alive*pe/100,dp:alive*pp/100,g,fkg,fc:fkg*7*kg};
+    r.ne=r.de*7/12*po*(1-tx);r.np=r.dp*7/12*po*(1-tx);ce+=r.ne;cp+=r.np;cc+=r.fc;r.ce=ce;r.cp=cp;r.cc=cc;rows.push(r)}
+  return{N,E,mort,kg,pk,ad,po,tx,rows}};
+const K=()=>cur==='emb'?{k:'de',kp:'pe',kc:'ce'}:{k:'dp',kp:'pp',kc:'cp'};
+const render=()=>{
+  st=calc();const{N,E,rows,kg,pk,po,tx}=st,{k,kp,kc}=K();
+  $('ev').textContent=`${E} semanas (${meses(E)})`;$('pkg').textContent=brl(kg,2);$('pkt').textContent=nf(pk);
+  $('ctx').textContent=`${nf(N)} galinhas · até ${E} semanas · dúzia a ${brl(po,2)}`;
+  const days=E*7,eggs=rows.reduce((a,x)=>a+x[k]*7,0),dz=eggs/12,gross=dz*po,tax=gross*tx,feedkg=rows.reduce((a,x)=>a+x.fkg*7,0),cost=feedkg*kg,res=gross-tax-cost;
+  const birdDays=rows.reduce((a,x)=>a+x.alive*7,0),avgG=feedkg*1000/birdDays;
+  const pkr=rows.reduce((a,x)=>x[k]>a[k]?x:a,rows[0]),on=cur==='emb'?20:22,be=rows.find(x=>x[kc]>=x.cc&&x.w>=20);
+  $('hv').textContent=brl(res);$('hv').style.color=res<0?'#7a120c':'';$('mv').textContent=brl(res);
+  $('hp').textContent=res>=0?`Dá ${brl(res/(E/4.345),0)} por mês, em média, ou ${brl(res/N,2)} por galinha.`:'A venda dos ovos não cobre o imposto e a ração com esses números.';
+  $('sum').innerHTML=[['Venda dos ovos',brl(gross)],['Imposto',brl(-tax)],['Ração',brl(-cost)],['Sobra',brl(res)]]
+    .map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+  $('ga').textContent=nf(Math.ceil(N/5))+' m²';
+  $('gp').textContent=`Para as adultas. Nas primeiras 16 semanas bastam ${nf(Math.ceil(N/10))} m². Pasto cercado: de ${nf(N)} a ${nf(N*5)} m². Ninhos: ${nf(Math.ceil(N/5))}.`;
+  $('ov').textContent=nf(eggs)+' ovos';
+  $('op').textContent=`São ${nf(dz)} dúzias. Começam a botar perto da ${on}ª semana (cerca de ${meses(on)}). Na melhor fase, perto da ${pkr.w}ª semana, são cerca de ${nf(pkr[k])} ovos por dia.`;
+  $('rv').textContent=nf(Math.ceil(feedkg/pk))+' sacos';
+  $('rp').textContent=`São ${nf(feedkg)} kg, que custam ${brl(cost)}. Em média, ${nf(feedkg/days,1)} kg e ${brl(cost/days,2)} por dia para o lote; cada galinha come em média ${nf(avgG)} g por dia.`;
+  $('be').textContent=be?`A venda dos ovos paga toda a ração gasta até então na ${be.w}ª semana.`:'Com esses números, a venda dos ovos não chega a pagar a ração.';
+  $('fx').textContent=`Conta do gasto com ração: consumo médio por galinha (${nf(avgG,1)} g ÷ 1.000) × ${nf(days)} dias × ${nf(birdDays/days,1)} galinhas vivas em média × ${brl(kg,2)} o quilo = ${brl(cost)}. No app, essa conta é feita semana a semana e somada; o resultado é o mesmo.`;
+  $('eq').innerHTML=[
+   ['Galinheiro coberto, até a 16ª semana','10 galinhas por m² (Pesagro-Rio)',nf(Math.ceil(N/10))+' m²'],
+   ['Galinheiro coberto, galinhas adultas','5 galinhas por m² (Pesagro-Rio)',nf(Math.ceil(N/5))+' m²'],
+   ['Galinheiro coberto, outra referência','7 galinhas por m² (Embrapa)',nf(Math.ceil(N/7))+' m²'],
+   ['Pasto cercado, regra do texto','1 m² por galinha (Pesagro-Rio)',nf(N)+' m²'],
+   ['Pasto cercado, regra do exemplo','5 m² por galinha (Pesagro-Rio)',nf(N*5)+' m²'],
+   ['Pasto cercado, mínimo','0,5 m² por galinha (Embrapa)',nf(Math.ceil(N*.5))+' m²'],
+   ['Ninhos','1 para cada 5 galinhas (Pesagro-Rio)',nf(Math.ceil(N/5))],
+   ['Comedouros tubulares','1 para cada 25 aves em crescimento (Pesagro-Rio)',nf(Math.ceil(N/25))]
+  ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+  const te=rows.reduce((a,x)=>a+x.de*7,0),tp=rows.reduce((a,x)=>a+x.dp*7,0),last=rows[E-1];
+  const pe=rows.reduce((a,x)=>x.de>a.de?x:a,rows[0]),pp=rows.reduce((a,x)=>x.dp>a.dp?x:a,rows[0]);
+  const rr=t=>t/12*po*(1-tx)-cost;
+  $('rs').innerHTML=[
+   ['Ovos na criação toda',nf(te),nf(tp)],['Dúzias',nf(te/12),nf(tp/12)],['Ovos por galinha',nf(te/N),nf(tp/N)],
+   ['Melhor semana',`${pe.w}ª: ${nf(pe.pe)}% botando`,`${pp.w}ª: ${nf(pp.pp)}% botando`],
+   ['Na última semana',nf(EP[E])+'% botando',nf(last.pp)+'% botando'],
+   ['Venda dos ovos',brl(te/12*po),brl(tp/12*po)],['Sobra',brl(rr(te)),brl(rr(tp))]
+  ].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+  $('wk').innerHTML=rows.map(x=>`<tr><td class="n">${x.w}</td><td>${fase(x.w)}</td><td class="n">${nf(x.alive,1)}</td><td class="n">${nf(x[kp],2)}</td><td class="n">${nf(x[k],1)}</td><td class="n">${nf(x[k]*7)}</td><td class="n">${nf(x.g,1)}</td><td class="n">${nf(x.fkg*7,1)}</td><td class="n">${nf(x.fc,2)}</td><td class="n">${nf(x[k]*7/12*po*(1-tx),2)}</td></tr>`).join('');
+  try{localStorage.setItem('galinhas3',JSON.stringify({n:N,e:E,c:cur,m:st.mort,ps:num('ps',95),pk,ca:num('ca',115),po,tf:num('tf',0),ti:num('ti',0)}))}catch(_){}
+  d1();d2()};
+const niceStep=(max,n)=>{const raw=max/n,p=10**Math.floor(Math.log10(raw||1));return[1,2,2.5,5,10].map(x=>x*p).find(x=>raw<=x)};
+const ax=v=>Math.abs(v)>=1e6?nf(v/1e6,1)+' mi':Math.abs(v)>=1e4?nf(v/1e3)+' mil':nf(v);
+const mk=(id,build,lines)=>{const s=$(id),tip=s.nextElementSibling,c={geo:null};
+  c.draw=()=>{if(!st)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;c.geo=build(s,W,H)};
+  const show=ev=>{const g=c.geo;if(!g)return;const b=s.getBoundingClientRect(),x=ev.clientX-b.left;
+    const w=Math.min(st.E,Math.max(1,Math.round((x-g.L)/(b.width-g.L-g.R)*st.E+.5)));const hl=s.querySelector('.hl');
+    hl.setAttribute('x1',g.X(w));hl.setAttribute('x2',g.X(w));hl.setAttribute('visibility','visible');
+    tip.innerHTML='';lines(st.rows[w-1]).forEach((t,i)=>{const d=document.createElement('div');d.textContent=t;if(!i)d.style.fontWeight='700';tip.appendChild(d)});
+    tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.min(b.width-tw-4,Math.max(4,x+14))+'px';tip.style.top='6px'};
+  s.addEventListener('pointermove',show);s.addEventListener('pointerdown',show);
+  s.addEventListener('pointerleave',()=>{tip.style.display='none';const hl=s.querySelector('.hl');if(hl)hl.setAttribute('visibility','hidden')});
+  const ro=new ResizeObserver(c.draw);ro.observe(s);return c.draw};
+const frame=(W,H,narrow,E,ymax,step,fmt,right)=>{
+  const L=narrow?50:64,R=right?(narrow?42:54):14,T=14,B=46;
+  const X=w=>L+(w-.5)/E*(W-L-R),Y=v=>T+(1-v/ymax)*(H-T-B);let g='';
+  for(let v=0;v<=ymax+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="var(--mut)">${fmt(v)}</text>`;
+  const xs=narrow?20:10;for(let w=xs;w<=E;w+=xs)g+=`<text x="${X(w)}" y="${H-B+20}" text-anchor="middle" font-size="14" fill="var(--mut)">${w}</text>`;
+  g+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="14" fill="var(--mut)">Semanas de vida</text>`;
+  return{L,R,T,B,X,Y,g}};
+const path=(rows,X,Y,f)=>rows.map((x,i)=>(i?'L':'M')+X(x.w).toFixed(1)+' '+Y(f(x)).toFixed(1)).join('');
+const d1=mk('s1',(s,W,H)=>{const{rows,E}=st,{k}=K(),narrow=W<520;
+  const m0=Math.max(...rows.map(x=>x[k]))*1.1||1,step=niceStep(m0,4),ymax=Math.ceil(m0/step)*step;
+  const f0=Math.max(...rows.map(x=>x.fkg))*1.1||1,fs=niceStep(f0,4),fmax=Math.ceil(f0/fs)*fs;
+  const F=frame(W,H,narrow,E,ymax,step,ax,true),{X,Y,R,T,B}=F,YF=v=>T+(1-v/fmax)*(H-T-B);
+  let g=`<rect x="${X(.5)}" y="${T}" width="${X(16.5)-X(.5)}" height="${H-T-B}" fill="var(--ph1)"/>`+F.g;
+  for(let v=0;v<=fmax+1e-9;v+=fs)g+=`<text x="${W-R+6}" y="${YF(v)+5}" font-size="14" fill="var(--feed)">${ax(v)}</text>`;
+  g+=`<path d="${path(rows,X,YF,x=>x.fkg)}" fill="none" stroke="var(--feed)" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+  g+=`<path d="${path(rows,X,Y,x=>x[k])}" fill="none" stroke="var(--shell)" stroke-width="4" stroke-linejoin="round"/>`;
+  g+=`<line class="hl" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-opacity=".4" stroke-width="2" visibility="hidden"/>`;s.innerHTML=g;return{X,L:F.L,R}},
+  r=>{const{k,kp}=K();return[`Semana ${r.w} · ${fase(r.w)}`,`${nf(r[k])} ovos por dia (${nf(r[kp])}%)`,`${nf(r.alive)} galinhas vivas`,`Ração: ${nf(r.fkg,1)} kg por dia`]});
+const d2=mk('s2',(s,W,H)=>{const{rows,E}=st,{kc}=K(),narrow=W<520;
+  const m0=Math.max(...rows.map(x=>Math.max(x[kc],x.cc)))*1.1||1,step=niceStep(m0,4),ymax=Math.ceil(m0/step)*step;
+  const F=frame(W,H,narrow,E,ymax,step,v=>'R$ '+ax(v),false),{X,Y,T,B}=F;let g=F.g;
+  g+=`<path d="${path(rows,X,Y,x=>x.cc)}" fill="none" stroke="var(--feed)" stroke-width="4"/><path d="${path(rows,X,Y,x=>x[kc])}" fill="none" stroke="var(--rev)" stroke-width="4"/>`;
+  const be=rows.find(x=>x[kc]>=x.cc&&x.w>=20);if(be)g+=`<circle cx="${X(be.w)}" cy="${Y(be.cc)}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
+  g+=`<line class="hl" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-opacity=".4" stroke-width="2" visibility="hidden"/>`;s.innerHTML=g;return{X,L:F.L,R:F.R}},
+  r=>{const{kc}=K(),d=r[kc]-r.cc;return[`Até a semana ${r.w}`,`Venda de ovos: ${brl(r[kc])}`,`Gasto com ração: ${brl(r.cc)}`,d>=0?`Sobrou: ${brl(d)}`:`Falta cobrir: ${brl(-d)}`]});
+const setCur=c=>{cur=c;document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c))};
+const fmtIn=(id,v)=>{$(id).value=nf(v,DEC[id])};
+const load=o=>{['n','ps','pk','ca','po','tf','ti'].forEach(id=>{if(o[id]!=null&&isFinite(+o[id]))fmtIn(id,+o[id])});if(o.e)$('e').value=o.e;$('m').checked=o.m!==false;setCur(o.c==='pes'?'pes':'emb')};
+const NAMES={res:'Resultado',num:'Seus números',gra:'Gráficos',mais:'Saiba mais'};
+const go=t=>{if(!NAMES[t])t='res';document.querySelectorAll('.scr').forEach(s=>s.hidden=s.id!=='t-'+t);
+  document.querySelectorAll('.tabs [data-go]').forEach(b=>b.dataset.go===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('bar').hidden=t!=='num';$('ttl').textContent=NAMES[t];window.scrollTo(0,0);
+  try{localStorage.setItem('galinhasTab',t)}catch(_){}};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('g1').hidden=b.dataset.g!=='1';$('g2').hidden=b.dataset.g!=='2'}));
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.s;fmtIn(id,Math.max(id==='n'||id==='pk'?1:0,num(id,DEF[id])+ +b.dataset.d));render()}));
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{setCur(b.dataset.c);render()}));
+document.querySelectorAll('.src a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+$('f').addEventListener('input',render);
+['n','ps','pk','ca','po','tf','ti'].forEach(id=>$(id).addEventListener('change',()=>{fmtIn(id,num(id,DEF[id]));render()}));
+$('rst').addEventListener('click',()=>{load(DEF);render()});
+$('cp').addEventListener('click',()=>{const{k,kp}=K(),{po,tx}=st;
+  const csv=['semana;fase;galinhas_vivas;postura_pct;ovos_dia;ovos_semana;racao_g_dia;racao_kg_semana;gasto_racao_rs;venda_sem_imposto_rs'].concat(st.rows.map(x=>[x.w,fase(x.w),nf(x.alive,1),nf(x[kp],2),nf(x[k],1),nf(x[k]*7),nf(x.g,1),nf(x.fkg*7,1),nf(x.fc,2),nf(x[k]*7/12*po*(1-tx),2)].join(';'))).join('\n');
+  navigator.clipboard.writeText(csv).then(()=>{$('cpm').textContent='Copiada.'}).catch(()=>{$('cpm').textContent='Não foi possível copiar aqui.'})});
+try{const sv=JSON.parse(localStorage.getItem('galinhas3')||localStorage.getItem('galinhas2')||'null');if(sv)load(sv)}catch(_){}
+render();
+let t0='res';try{t0=localStorage.getItem('galinhasTab')||'res'}catch(_){}
+go(t0);
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
