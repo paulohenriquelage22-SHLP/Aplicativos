@@ -20,7 +20,9 @@
    COLOUR and TYPE: cada tema com paleta e fonte próprias (Press Start 2P, Outfit, Fredoka, Nunito, Patrick Hand, Orbitron)
    LAYOUT: placar compacto no topo; tabuleiro máximo; menus por cima do tabuleiro */
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#071a12}
 html,body{height:100%}
+body.papel::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#2d2a26;z-index:60;pointer-events:none}
 body{margin:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;color:var(--ink);background:var(--page);font:var(--body)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 body.retro{color-scheme:dark;--ink:#e8ffe0;--soft:#7fb48f;--acc:#7cff6b;--num:#ffe45c;--body:20px/1.2 VT323,ui-monospace,monospace;--page:#071a12 conic-gradient(#0a2219 25%,#071a12 0 50%,#0a2219 0 75%,#071a12 0) 0 0/4px 4px;--pbg:#020a07;--pbd:2px solid #2f7a48;--psh:0 0 0 2px #020a07,inset 0 0 0 2px #0b3a22;--rad:0;--lab:400 16px/1 VT323,monospace;--numf:400 13px/1 "Press Start 2P",monospace;--title:400 clamp(24px,8vw,34px)/1.1 "Press Start 2P",monospace;--tsh:3px 3px 0 #0b3a22,6px 6px 0 #020a07;--well:#020a07;--bsh:0 0 0 2px #020a07,0 0 0 5px #2f7a48,0 0 0 7px #020a07,0 0 30px #7cff6b22;--brad:0;--ovbg:rgba(2,10,7,.82);--ovink:#e8ffe0;--btnbg:#7cff6b;--btnink:#04210f;--btnf:400 14px "Press Start 2P",monospace;--btnsh:0 0 0 3px #020a07,5px 5px 0 3px #0b3a22;--btnrad:0;--sel:#0b3a22;--track:#0b3a22}
@@ -33,7 +35,7 @@ body.espaco{color-scheme:dark;--ink:#ecebff;--soft:#9b98c9;--acc:#b98cff;--num:#
 </head>
 <body class="retro inmenu">
 <style>
-.app{height:100dvh;display:flex;flex-direction:column;padding:max(4px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left));gap:7px}
+.app{position:fixed;inset:0;height:auto;display:flex;flex-direction:column;padding:max(4px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left));gap:7px}
 .px{background:var(--pbg);border:var(--pbd);box-shadow:var(--psh);border-radius:var(--rad)}
 .hud{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;height:54px;margin:2px 3px 0}
 .inmenu .hud{display:none}
@@ -87,16 +89,14 @@ body.espaco{color-scheme:dark;--ink:#ecebff;--soft:#9b98c9;--acc:#b98cff;--num:#
     .ov p{margin:0;color:var(--soft)}
     .pick{width:100%}
     .lbl{display:block;color:var(--soft);font:var(--lab);margin:0 0 7px 2px;text-align:left}
-    .retro .lbl,.retro .foot{text-transform:uppercase}
+    .retro .lbl{text-transform:uppercase}
     .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;min-height:52px;color:var(--ink);cursor:pointer;font:var(--body);line-height:1.1}
     .opt canvas{display:block;border-radius:5px}
     .retro .opt canvas{border-radius:0}
     .opt b{font-weight:inherit;font-size:16px}
     .retro .opt b{font-size:20px}.papel .opt b{font-size:21px}
-    .opt small{font-size:13px;color:var(--soft)}
-    .papel .opt small{font-size:17px}.retro .opt small{font-size:16px}
-    .opt[aria-pressed=true]{background:var(--sel);outline:3px solid var(--acc);outline-offset:2px}
+        .opt[aria-pressed=true]{background:var(--sel);outline:3px solid var(--acc);outline-offset:2px}
     .anima .opt[aria-pressed=true]{outline-color:#1d1b3a}
     .rec{font:var(--lab);color:var(--soft)!important}
     .rec output{font:var(--numf);color:var(--num);margin-left:6px}
@@ -121,7 +121,12 @@ body.espaco{color-scheme:dark;--ink:#ecebff;--soft:#9b98c9;--acc:#b98cff;--num:#
     .how li{display:grid;grid-template-columns:auto 1fr;gap:12px}
     .how li b{color:var(--acc);font-weight:inherit}
     .anima .how li b{color:#2f43a8}
-    .foot{font:var(--lab)!important;opacity:.85}
+    #vPause{gap:16px}
+    #vPause .sgrid{margin:2px 0 6px}
+    .sig{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,260px);margin-top:18px!important;font:var(--lab)!important;font-size:13px!important;letter-spacing:.14em;opacity:.7;color:var(--soft)}
+    .sig i{flex:1;height:1px;background:currentColor;opacity:.45}
+    .retro .sig,.retro .lbl{text-transform:uppercase}
+    .papel .sig{font-size:19px!important;letter-spacing:.06em}
     .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
     .sbox{padding:10px 4px;display:flex;flex-direction:column;gap:7px;align-items:center}
     .sbox b{font:var(--lab);color:var(--soft)}
@@ -142,9 +147,9 @@ body.espaco{color-scheme:dark;--ink:#ecebff;--soft:#9b98c9;--acc:#b98cff;--num:#
           <button class="opt px" data-v="espaco"><canvas></canvas><b>Espaço</b></button>
         </div></div>
         <div class="pick"><span class="lbl">Ritmo de aceleração</span><div class="opts" id="segDiff">
-          <button class="opt px" data-v="0"><b>Tranquilo</b><small>14 linhas<br>por nível</small></button>
-          <button class="opt px" data-v="1"><b>Normal</b><small>10 linhas<br>por nível</small></button>
-          <button class="opt px" data-v="2"><b>Acelerado</b><small>7 linhas<br>por nível</small></button>
+          <button class="opt px" data-v="0"><b>Tranquilo</b></button>
+          <button class="opt px" data-v="1"><b>Normal</b></button>
+          <button class="opt px" data-v="2"><b>Acelerado</b></button>
         </div></div>
         <p class="rec">Recorde<output id="hi">0</output></p>
         <button class="big" id="bPlay">Jogar</button>
@@ -155,7 +160,6 @@ body.espaco{color-scheme:dark;--ink:#ecebff;--soft:#9b98c9;--acc:#b98cff;--num:#
           <li><b>Arrastar ▼</b><span>desce devagar</span></li>
           <li><b>Deslizar ▼ rápido</b><span>solta de uma vez</span></li>
         </ul></details>
-        <p class="foot">Design by softfrog · v2</p>
       </section>
       <section class="view" id="vPause" hidden>
         <h3>Pausado</h3>
@@ -166,6 +170,7 @@ body.espaco{color-scheme:dark;--ink:#ecebff;--soft:#9b98c9;--acc:#b98cff;--num:#
         </div>
         <button class="big" id="bResume">Continuar</button>
         <button class="sec px" id="bExit">Sair do jogo</button>
+        <p class="sig"><i></i><span>by softfrog</span><i></i></p>
       </section>
       <section class="view" id="vConfirm" hidden>
         <h3>Sair da partida?</h3>
@@ -337,7 +342,8 @@ const logo=$('logo'),lc=logo.getContext('2d');setup(logo,lc,104,54);
 function drawLogo(){lc.clearRect(0,0,104,54);const s=25;[[0,0,6],[1,0,6],[2,0,6],[1,1,6],[2,1,7],[3,1,7]].forEach(([x,y,v],i)=>T.cell(lc,x*s+2,y*s+2,s,T.pal[v],i%5))}
 function drawPreviews(){const cells=[[0,3,3],[1,3,3],[2,3,3],[2,2,3],[3,3,5],[4,3,5],[4,2,5],[5,2,5],[7,0,1],[7,1,1],[7,2,1],[7,3,1],[1,0,4],[2,0,4],[1,1,4],[2,1,4],[5,0,6],[4,1,6],[5,1,6],[6,1,6]];
   document.querySelectorAll('#segSkin canvas').forEach(c=>{const th=TH[c.parentElement.dataset.v],q=c.getContext('2d');setup(c,q,84,40);q.fillStyle=th.well;q.fillRect(0,0,84,40);th.bg(q,84,40,10,0);cells.forEach(([x,y,v],i)=>th.cell(q,x*10+2,y*10,10,th.pal[v],i%5))})}
-function setSkin(k){if(!TH[k])k='retro';skin=k;T=TH[k];FR=T.fr;document.body.classList.remove(...KEYS_TH);document.body.classList.add(k);mark($('segSkin'),k);try{localStorage.setItem('ff-skin',k)}catch(e){}cache.clear();fit();drawSide();drawLogo();if(document.fonts&&document.fonts.load)document.fonts.load(`${T.fw} 24px ${T.font}`).catch(()=>{})}
+const EDGE={retro:['#071a12','#071a12'],moderno:['#1e2748','#0a0d18'],anima:['#56c2ff','#5fbf45'],lagoa:['#0f4a47','#06201f'],papel:['#2d2a26','#f3ead6'],espaco:['#070616','#070616']};
+function setSkin(k){if(!TH[k])k='retro';skin=k;T=TH[k];FR=T.fr;{const e=EDGE[k];document.documentElement.style.background='linear-gradient('+e[0]+' 50%,'+e[1]+' 50%)';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=e[0]}document.body.classList.remove(...KEYS_TH);document.body.classList.add(k);mark($('segSkin'),k);try{localStorage.setItem('ff-skin',k)}catch(e){}cache.clear();fit();drawSide();drawLogo();if(document.fonts&&document.fonts.load)document.fonts.load(`${T.fw} 24px ${T.font}`).catch(()=>{})}
 const KEYS_TH=Object.keys(TH);
 function setDiff(d){diff=d;mark($('segDiff'),d);try{localStorage.setItem('ff-diff',d)}catch(e){}}
 $('segSkin').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.v)});
