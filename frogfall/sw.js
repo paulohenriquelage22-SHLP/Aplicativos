@@ -1,4 +1,4 @@
-const V='frogfall-v2-17';
+const V='frogfall-v2-18';
 const FILES=['./', 'index.html', 'fonts.css', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-192.png', 'icons/maskable-512.png', 'fonts/exo-2-500.woff2', 'fonts/exo-2-600.woff2', 'fonts/fredoka-500.woff2', 'fonts/fredoka-600.woff2', 'fonts/fredoka-700.woff2', 'fonts/nunito-700.woff2', 'fonts/nunito-800.woff2', 'fonts/nunito-900.woff2', 'fonts/orbitron-700.woff2', 'fonts/orbitron-800.woff2', 'fonts/outfit-500.woff2', 'fonts/outfit-700.woff2', 'fonts/outfit-800.woff2', 'fonts/patrick-hand-400.woff2', 'fonts/press-start-2p-400.woff2', 'fonts/vt323-400.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('frogfall-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
