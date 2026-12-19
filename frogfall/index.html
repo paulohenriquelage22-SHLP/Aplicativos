@@ -20,7 +20,8 @@
    COLOUR and TYPE: cada tema com paleta e fonte próprias (Press Start 2P, Outfit, Fredoka, Nunito, Patrick Hand, Orbitron)
    LAYOUT: placar compacto no topo; tabuleiro máximo; menus por cima do tabuleiro */
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:#071a12}
+html{background:#0a0d2a}
+#edgeT,#edgeB{position:fixed;left:0;right:0;height:max(2px,env(safe-area-inset-top));pointer-events:none;z-index:0}#edgeT{top:0}#edgeB{bottom:0;height:max(2px,env(safe-area-inset-bottom))}
 html,body{height:100%}
 body.papel::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#2d2a26;z-index:60;pointer-events:none}
 body{margin:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;color:var(--ink);background:var(--page);font:var(--body)}
@@ -57,6 +58,7 @@ body.espaco{color-scheme:dark;--ink:#ecebff;--soft:#9b98c9;--acc:#b98cff;--num:#
 #stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;min-height:0;-webkit-touch-callout:none}
 #board{display:block;background:var(--well);box-shadow:var(--bsh);border-radius:var(--brad);touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
+<div id="edgeT" aria-hidden="true"></div><div id="edgeB" aria-hidden="true"></div>
 <div class="app">
   <div class="hud">
     <div class="stats px">
@@ -516,7 +518,7 @@ function drawHero(t){const c=$('skinHero');if(!c)return;const w=Math.round(c.par
   if(T.pixel){const f=4;if(!heroOff)heroOff=document.createElement('canvas');heroOff.width=Math.ceil(w/f);heroOff.height=Math.ceil(h/f);const oq=heroOff.getContext('2d');oq.setTransform(1/f,0,0,1/f,0,0);draw(oq);q.save();q.imageSmoothingEnabled=false;q.drawImage(heroOff,0,0,heroOff.width*f,heroOff.height*f);q.restore()}else draw(q);
   const F={s:'111100111001111',o:'111101101101111',f:'111100110100100',t:'111010010010010',r:'110101110101101',g:'111100101101111'},m=Math.max(2,Math.round(h/44)),lx=w-31*m-12,ly=12;q.save();q.globalAlpha=.16;[...'softfrog'].forEach((ch,li)=>{const bb=F[ch];q.fillStyle=T.pal[1+li%7];for(let k=0;k<15;k++)if(bb[k]==='1')q.fillRect(lx+(li*4+k%3)*m,ly+(k/3|0)*m,m-.6,m-.6)});q.restore()}
 const EDGE={retro:['#2c2468','#0a0d2a'],moderno:['#1e2748','#0a0d18'],anima:['#56c2ff','#5fbf45'],lagoa:['#0f4a47','#06201f'],papel:['#2d2a26','#f3ead6'],espaco:['#070616','#070616']};
-function setSkin(k){if(!TH[k])k='retro';skin=k;T=TH[k];FR=T.fr;{const e=EDGE[k];document.documentElement.style.background='linear-gradient('+e[0]+' 50%,'+e[1]+' 50%)';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=e[0]}document.body.classList.remove(...KEYS_TH);document.body.classList.add(k);mark($('segSkin'),k);{const b=document.querySelector('#segSkin [data-v='+k+']');$('tName').textContent=b?b.getAttribute('aria-label'):k}try{localStorage.setItem('ff-skin',k)}catch(e){}cache.clear();fit();drawSide();drawLogo();drawHero();if(document.fonts&&document.fonts.load)document.fonts.load(`${T.fw} 24px ${T.font}`).catch(()=>{})}
+function setSkin(k){if(!TH[k])k='retro';skin=k;T=TH[k];FR=T.fr;{const e=EDGE[k],de=document.documentElement;de.style.backgroundColor=e[1];de.style.backgroundImage='linear-gradient('+e[0]+' 50%,'+e[1]+' 50%)';document.body.style.backgroundColor=e[1];const tE=$('edgeT'),bE=$('edgeB');if(tE)tE.style.background=e[0];if(bE)bE.style.background=e[1];const m=document.querySelector('meta[name=theme-color]');if(m)m.content=e[0]}document.body.classList.remove(...KEYS_TH);document.body.classList.add(k);mark($('segSkin'),k);{const b=document.querySelector('#segSkin [data-v='+k+']');$('tName').textContent=b?b.getAttribute('aria-label'):k}try{localStorage.setItem('ff-skin',k)}catch(e){}cache.clear();fit();drawSide();drawLogo();drawHero();if(document.fonts&&document.fonts.load)document.fonts.load(`${T.fw} 24px ${T.font}`).catch(()=>{})}
 const KEYS_TH=Object.keys(TH);
 function setDiff(d){diff=d;mark($('segDiff'),d);try{localStorage.setItem('ff-diff',d)}catch(e){}}
 $('segSkin').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSkin(b.dataset.v)});
